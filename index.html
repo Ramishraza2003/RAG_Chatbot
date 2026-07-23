@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local RAG Chat</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>📚 Local RAG</h1>
+      <p class="subtitle">Chat with your own documents — 100% local via Ollama</p>
+
+      <div class="upload-box" id="dropzone">
+        <input type="file" id="fileInput" accept=".txt,.md,.csv,.pdf,.docx" hidden>
+        <p>Drop a file here or <span id="browseLink">browse</span></p>
+        <p class="hint">.txt · .md · .pdf · .docx</p>
+      </div>
+      <div id="uploadStatus" class="status"></div>
+
+      <h2>Indexed sources</h2>
+      <ul id="sourceList" class="source-list">
+        {% for s in sources %}
+          <li>{{ s }}</li>
+        {% else %}
+          <li class="empty">No documents yet</li>
+        {% endfor %}
+      </ul>
+
+      <button id="clearBtn" class="secondary-btn">Clear all documents</button>
+    </aside>
+
+    <main class="chat">
+      <div id="messages" class="messages">
+        <div class="msg bot">
+          Hi! Upload a document on the left, then ask me anything about it.
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-input">
+        <input type="text" id="questionInput" placeholder="Ask a question about your documents..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
